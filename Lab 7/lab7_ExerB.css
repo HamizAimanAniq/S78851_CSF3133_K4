@@ -1,0 +1,444 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : 9 Dec 2026, 4:18:34 pm
+    Author     : user
+*/
+
+/* Set consistent sizing and the page's default typography and colours. */
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #20302d;
+    background-color: #f5f8f6;
+}
+
+/* Keep the vertical navigation fixed on the left side of the screen. */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: 205px;
+    height: 100vh;
+    padding: 24px 14px;
+    background-color: #123d35;
+    box-shadow: 3px 0 14px rgba(0, 0, 0, 0.12);
+}
+
+.side-nav a {
+    display: block;
+    margin: 4px 0;
+    padding: 12px 16px;
+    border-radius: 7px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.side-nav a:hover,
+.side-nav a:focus-visible {
+    padding-left: 23px;
+    background-color: #287b63;
+}
+
+.side-nav .nav-brand {
+    margin-bottom: 28px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Offset the main page so the fixed navigation does not cover the content. */
+.page-content {
+    margin-left: 205px;
+}
+
+/* Create a full-width banner and centre its semi-transparent text overlay. */
+.hero {
+    position: relative;
+    display: grid;
+    min-height: 430px;
+    place-items: center;
+    overflow: hidden;
+    background-color: #234b40;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: min(85%, 720px);
+    padding: 28px 34px;
+    border-radius: 12px;
+    color: #ffffff;
+    text-align: center;
+    background-color: rgba(8, 32, 27, 0.68);
+}
+
+.hero-overlay h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.15;
+}
+
+.hero-overlay p {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+/* Give each main section clear spacing and readable text width. */
+.section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 76px 7%;
+    scroll-margin-top: 20px;
+}
+
+.section h2 {
+    margin: 0 0 18px;
+    color: #174c3f;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #32836a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.about-section > p:not(.eyebrow) {
+    max-width: 780px;
+}
+
+/* Display the club's activities as three simple information cards. */
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.activity-item {
+    padding: 21px;
+    border: 1px solid #dce8e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.activity-item h3 {
+    margin: 0 0 8px;
+    color: #21644f;
+}
+
+.activity-item p {
+    margin: 0;
+}
+
+/* Style the coach profile card and crop the coach image into a circle. */
+.coach-section {
+    max-width: none;
+    background-color: #eaf2ed;
+}
+
+.coach-section > .eyebrow,
+.coach-section > h2 {
+    max-width: 980px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.coach-card {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    max-width: 980px;
+    margin: 28px auto 0;
+    padding: 30px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(26, 64, 51, 0.08);
+}
+
+.coach-photo {
+    flex: 0 0 190px;
+    width: 190px;
+    height: 190px;
+    border: 5px solid #dcece3;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.coach-details h3 {
+    margin: 0;
+    color: #174c3f;
+    font-size: 1.55rem;
+}
+
+.coach-title {
+    margin: 3px 0 12px;
+    color: #32836a;
+    font-weight: 700;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 18px 0;
+}
+
+.social-links a {
+    color: #21644f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-button,
+.submit-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    background-color: #287b63;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-button:hover,
+.submit-button:hover {
+    transform: translateY(-2px);
+    background-color: #175943;
+}
+
+/* Place the membership card over a background image with a dark overlay. */
+.join-section {
+    max-width: none;
+    padding: 76px 7%;
+    background-image: linear-gradient(rgba(10, 35, 29, 0.72), rgba(10, 35, 29, 0.72)),
+        url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=85");
+    background-position: center;
+    background-size: cover;
+}
+
+.join-card {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.join-card h2 {
+    margin-bottom: 6px;
+}
+
+.join-intro {
+    margin-top: 0;
+}
+
+/* Show the form completion percentage and its progress bar above the fields. */
+.progress-area {
+    margin: 22px 0 24px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 17px;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #dce6df;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background-color: #32936e;
+    transition: width 0.25s ease;
+}
+
+.progress-message {
+    min-height: 24px;
+    margin: 7px 0 0;
+    color: #21644f;
+    font-weight: 700;
+}
+
+/* Arrange each required form field vertically with clear labels. */
+.form-field {
+    margin-bottom: 17px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #b9c9bf;
+    border-radius: 7px;
+    color: #20302d;
+    font: inherit;
+    background-color: #ffffff;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: 3px solid rgba(50, 131, 106, 0.2);
+    border-color: #287b63;
+}
+
+.form-feedback {
+    margin: 14px 0 0;
+    color: #21644f;
+    font-weight: 700;
+}
+
+/* Keep the footer visually separate from the main page content. */
+.page-footer {
+    padding: 22px;
+    color: #ffffff;
+    text-align: center;
+    background-color: #123d35;
+}
+
+.page-footer p {
+    margin: 0;
+}
+
+/* On screens under 768px, move navigation to the top and make the form easy to read. */
+@media (max-width: 767px) {
+    .side-nav {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: auto;
+        min-height: 62px;
+        padding: 7px 8px;
+    }
+
+    .side-nav a {
+        margin: 0 2px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+    }
+
+    .side-nav a:hover,
+    .side-nav a:focus-visible {
+        padding-left: 12px;
+    }
+
+    .side-nav .nav-brand {
+        margin: 0 auto 0 2px;
+        padding-left: 6px;
+        font-size: 1.05rem;
+    }
+
+    .page-content {
+        margin-left: 0;
+        padding-top: 62px;
+    }
+
+    .hero {
+        min-height: 340px;
+    }
+
+    .section {
+        padding: 54px 6%;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .coach-card {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .join-section {
+        padding: 45px 5%;
+    }
+
+    .join-card {
+        padding: 24px 20px;
+    }
+
+    .form-field input,
+    .form-field select {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+}
+
+/* Fit the navigation and banner on very narrow phone screens. */
+@media (max-width: 420px) {
+    .side-nav {
+        justify-content: space-around;
+    }
+
+    .side-nav .nav-brand {
+        display: none;
+    }
+
+    .side-nav a {
+        padding: 9px 11px;
+        font-size: 0.9rem;
+    }
+
+    .page-content {
+        padding-top: 58px;
+    }
+
+    .hero-overlay {
+        width: 90%;
+        padding: 22px 16px;
+    }
+}

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>EcoKampus Volunteer Day</title>
+    <link rel="stylesheet" href="lab7_ExerA.css">
+    <script src="lab7_ExerA.js" defer></script>
+</head>
+<body>
+
+    <nav class="side-nav">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#registration">Registration</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="page-content">
+
+        <header class="banner" id="home">
+            <img src="banner.jpg" alt="Students cleaning the beach">
+            <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+        </header>
+
+        <section id="gallery">
+            <h2>Event Gallery</h2>
+
+            <div class="slide">
+                <img src="photo1.jpg" alt="Beach clean-up">
+            </div>
+
+            <div class="slide">
+                <img src="photo2.jpg" alt="Tree planting">
+            </div>
+
+            <div class="slide">
+                <img src="photo3.jpg" alt="Recycling booth">
+            </div>
+        </section>
+
+        <section id="registration">
+            <h2>Volunteer Registration Progress</h2>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="bar"></div>
+            </div>
+
+            <p id="progress-text">0%</p>
+
+            <p id="status-message"></p>
+
+            <button id="join">Join as Volunteer</button>
+            <button id="reset">Reset</button>
+        </section>
+
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <button class="collapsible">Who can join?</button>
+            <div class="content" hidden>
+                <p>All UMT students are welcome.</p>
+            </div>
+
+            <button class="collapsible">What should I bring?</button>
+            <div class="content" hidden>
+                <p>Participants should bring a reusable water bottle, gloves and suitable clothing.</p>
+            </div>
+
+            <button class="collapsible">Do I need to register before joining?</button>
+            <div class="content" hidden>
+                <p>Yes, students should register as volunteers before participating in the event.</p>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
+
+    <!--
+    Error 1, Line 8: position: static should be position: relative so the banner text is positioned relative to the banner.
+
+    Error 2, Line 39: Incorrect class name. HTML uses "slide", not "slides".
+
+    Error 3, Lines 43-45: The slide index is incorrect because JavaScript array indexing starts at 0.
+
+    Error 4, Line 46: setTimeout(showSlides(), 3000) calls the function immediately. Remove the parentheses to execute it after 3000 milliseconds.
+
+    Error 5, Line 50: ID is case-sensitive. HTML uses "join", not "Join".
+
+    Error 6, Line 51: Use < instead of <= to prevent the progress from exceeding 100%.
+
+    Error 7, Line 53: The width value needs a percentage unit (%).
+
+    Error 8, Line 56: Missing the dot (.) 
+
+    Error 9, Line 59: Use === instead of = to compare values instead of assigning a value.
+    -->
+
